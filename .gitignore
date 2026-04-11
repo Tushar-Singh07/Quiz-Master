@@ -211,3 +211,5 @@ docker-compose.override.yml
 *.crt
 secrets/
 config/secrets.json
+
+.vercel

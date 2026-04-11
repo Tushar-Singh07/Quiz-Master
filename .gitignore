@@ -83,7 +83,7 @@ vite.svg
 
 # ------------------------------
 
-data/
+# data/ (Removed to allow frontend src/data)
 *.mongodb
 *.bson
 *.wt

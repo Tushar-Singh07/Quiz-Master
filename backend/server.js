@@ -6,8 +6,8 @@ const connectDB = require('./config/db');
 // Load env vars
 dotenv.config();
 
-// Connect to database
-connectDB();
+// Connect to database (now handled explicitly for serverless/prod)
+// connectDB();
 
 const app = express();
 
@@ -30,7 +30,14 @@ app.use('/api/user', require('./routes/user.routes'));
 const PORT = process.env.PORT || 5000;
 
 if (process.env.NODE_ENV !== 'production') {
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  connectDB().then(() => {
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  });
+  module.exports = app;
+} else {
+  // For Vercel Serverless
+  module.exports = async (req, res) => {
+    await connectDB();
+    return app(req, res);
+  };
 }
-
-module.exports = app;
